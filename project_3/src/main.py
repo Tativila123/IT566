@@ -2,12 +2,11 @@
 
 import yaml
 from argparse import ArgumentParser
+from ui.console_ui import ConsoleUI
 
-from application import expense
-from ui.cli_user_interface import expense_entry
-from persistence.mysql_persistence_wrapper import MySQLPersistenceWrapper
 
 def main():
+    """Read the configuration file and start the application."""
     args = configure_and_parse_commandline_arguments()
 
     if args.configfile:
@@ -15,10 +14,9 @@ def main():
         with open(args.configfile, "r") as f:
             config = yaml.load(f.read(), Loader=yaml.SafeLoader)
 
-        db = MySQLPersistenceWrapper(config)
-        print(db.get_all_expenses())
+        ui = ConsoleUI(config, args.storage)
+        ui.start()
 
-    expense_entry(expense)
 
 def configure_and_parse_commandline_arguments():
     """Configure and parse command-line arguments."""
@@ -31,6 +29,13 @@ def configure_and_parse_commandline_arguments():
         "--configfile",
         help="Configuration file to load",
         required=True,
+    )
+    parser.add_argument(
+        "-s",
+        "--storage",
+        help="Where to save expenses: json, mysql or both",
+        choices=["json", "mysql", "both"],
+        default="json",
     )
     args = parser.parse_args()
     return args
