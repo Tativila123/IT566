@@ -44,7 +44,7 @@ class ConsoleUI:
     def add_expense(self) -> None:
         """Ask for a new expense and save it."""
         date = input("Add date (YYYY-MM-DD): ")
-        category = input("Add Category (Food, Rent, Transportation, Bills, Others): ")
+        category = input("Add Category (Food, Rent, Transportation, Bills, Others): ").capitalize()
         description = input("What did you buy or pay for? ")
         amount = input("What was the Amount: ")
         try:
@@ -70,7 +70,7 @@ class ConsoleUI:
     def filter_by_category(self) -> None:
         """Show the expenses for one category."""
         category = input("Which category do you want to find "
-                         "(Food, Rent, Transportation, Bills, Others)?: ")
+                         "(Food, Rent, Transportation, Bills, Others)?: ").capitalize()
         expenses = self.app_services.get_expenses_by_category(category)
         self.print_expense_list(expenses, "No expenses found for that category.")
 
@@ -104,3 +104,4 @@ class ConsoleUI:
         while True:
             self.display_menu()
             self.process_menu_choice()
+            
